@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* IIT JEE ECHO Design System - Professional Educational Theme */
+
+@layer base {
+  :root {
+    /* IIT Madras Official Palette */
+    --background: 0 0% 100%;
+    --foreground: 165 100% 5%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 165 100% 5%;
+
+    /* Interactive Elements */
+    --popover: 0 0% 100%;
+    --popover-foreground: 165 100% 5%;
+
+    /* Primary - IIT Madras Dark Green */
+    --primary: 158 100% 13%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 158 80% 20%;
+
+    /* Secondary - Light Green/Gold Accents */
+    --secondary: 45 100% 96%;
+    --secondary-foreground: 158 100% 13%;
+
+    /* Muted Tones */
+    --muted: 158 20% 96%;
+    --muted-foreground: 158 15% 40%;
+
+    /* Accent - IIT Madras Gold */
+    --accent: 45 100% 51%;
+    --accent-foreground: 158 100% 10%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 69% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* UI Elements */
+    --border: 158 20% 90%;
+    --input: 158 20% 90%;
+    --ring: 158 100% 13%;
+
+    /* Design System Extensions */
+    --radius: 0.85rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(158 100% 13%), hsl(158 100% 18%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(45 100% 98%));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(45 100% 60%));
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 25px -5px hsl(158 100% 13% / 0.15), 0 8px 10px -6px hsl(158 100% 13% / 0.1);
+    --shadow-card: 0 4px 6px -1px hsl(158 20% 90% / 0.2), 0 2px 4px -2px hsl(158 20% 90% / 0.1);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.1), 0 1px 0 0 hsl(var(--primary) / 0.1);
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Dark Mode IIT Madras Palette */
+    --background: 158 100% 3%;
+    --foreground: 45 100% 98%;
+
+    --card: 158 100% 5%;
+    --card-foreground: 45 100% 98%;
+
+    --popover: 158 100% 5%;
+    --popover-foreground: 45 100% 98%;
+
+    /* Adjusted Primary for Dark Mode */
+    --primary: 158 100% 20%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 158 80% 30%;
+
+    --secondary: 158 100% 8%;
+    --secondary-foreground: 45 100% 98%;
+
+    --muted: 158 100% 8%;
+    --muted-foreground: 158 20% 70%;
+
+    --accent: 45 100% 51%;
+    --accent-foreground: 158 100% 3%;
+
+    --border: 158 100% 12%;
+    --input: 158 100% 12%;
+    --ring: 158 100% 20%;
+
+    /* Dark Mode Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(158 100% 15%), hsl(158 100% 20%));
+    --gradient-card: linear-gradient(145deg, hsl(158 100% 5%), hsl(158 100% 8%));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(45 100% 60%));
+
+    /* Dark Shadows */
+    --shadow-elegant: 0 10px 25px -5px hsl(0 0% 0% / 0.5), 0 8px 10px -6px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 4px 6px -1px hsl(0 0% 0% / 0.2), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.2), 0 1px 0 0 hsl(var(--primary) / 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+/* Custom Utility Classes */
+@layer components {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-fast {
+    transition: var(--transition-fast);
+  }
+
+  /* IST Clock Styling */
+  .ist-clock {
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+
+  .question-img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+  }
+}
